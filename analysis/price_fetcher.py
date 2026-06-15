@@ -128,6 +128,14 @@ class PriceFeedFetcher:
         if self._is_cache_valid('USOIL'):
             return self._cache['USOIL']
 
+        live = self.fetch_live_price('WTIOIL')
+        if live:
+            live.asset = "WTI Oil"
+            live.symbol = "USOIL"
+            self._cache_set('USOIL', live)
+            return live
+
+        # Simulated fallback
         data = PriceData(
             asset="WTI Oil", symbol="USOIL",
             price=70.45, change_24h=-1.55, change_pct_24h=-2.15,
@@ -141,6 +149,14 @@ class PriceFeedFetcher:
         if self._is_cache_valid('UKOIL'):
             return self._cache['UKOIL']
 
+        live = self.fetch_live_price('BRENTOIL')
+        if live:
+            live.asset = "Brent Oil"
+            live.symbol = "UKOIL"
+            self._cache_set('UKOIL', live)
+            return live
+
+        # Simulated fallback
         data = PriceData(
             asset="Brent Oil", symbol="UKOIL",
             price=74.20, change_24h=-1.20, change_pct_24h=-1.59,
